@@ -1,0 +1,10 @@
+DIGITAL LOGIC AI ASSISTANT
+
+Student Website:
+https://digital-logic-ai-tutor.onrender.com
+
+Backend Health Check:
+https://digitallogicai-1.onrender.com/api/health
+
+GitHub Repository:
+https://github.com/JustAStemMajor/DigitalLogicAI

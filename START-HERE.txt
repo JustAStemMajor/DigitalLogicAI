@@ -1,0 +1,49 @@
+DIGITAL LOGIC AI ASSISTANT
+ECEL 212 — LABS 1 THROUGH 5
+
+RECOMMENDED METHOD
+Open the hosted student website:
+
+https://digital-logic-ai-tutor.onrender.com
+
+The hosted website does not require students to install Node.js,
+VS Code, GitHub, or any project files.
+
+SUPPORTED LABS
+Lab 1 — Safety, equipment, resistors, LEDs, and breadboards
+Lab 2 — NOT, AND, and OR logic gates
+Lab 3 — Multi-gate circuit and output F
+Lab 4 — DeMorgan's Theorem
+Lab 5 — Boolean Algebra
+
+LOCAL BACKUP SETUP
+
+Requirements:
+1. Windows computer
+2. Current Node.js LTS release
+3. Internet connection
+4. Gemini API key
+
+Backend:
+1. Open the server folder.
+2. Copy .env.example and rename the copy to .env.
+3. Add the Gemini API key to .env.
+4. Open a terminal in the server folder.
+5. Run:
+   npm install
+   node server.js
+
+Frontend:
+1. Open a second terminal in the client folder.
+2. Run:
+   npm install
+   npm run dev
+3. Open the localhost address displayed by Vite.
+
+Backend health check:
+http://localhost:3001/api/health
+
+IMPORTANT
+Never upload or share the real server/.env file.
+The chatbot assists students but does not replace physical lab work,
+measurements, safety approval, or instructor verification.
