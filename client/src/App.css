@@ -1,0 +1,573 @@
+body{
+background:#edf2f7;
+font-family:Arial,Helvetica,sans-serif;
+margin:0;
+}
+
+.app{
+width:900px;
+margin:auto;
+padding-top:30px;
+}
+
+h1{
+text-align:center;
+color:#2d3748;
+margin-bottom:20px;
+}
+
+.chatbox{
+background:white;
+height:550px;
+border-radius:15px;
+padding:20px;
+overflow-y:auto;
+box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+.bot{
+background:#ececec;
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+max-width:70%;
+white-space:pre-wrap;
+text-align:left;
+line-height:1.6;
+font-family:Arial, sans-serif;
+}
+
+.user{
+background:#2563eb;
+color:white;
+padding:15px;
+border-radius:15px;
+margin-left:auto;
+margin-bottom:15px;
+max-width:70%;
+white-space:pre-wrap;
+}
+
+.input-area{
+display:flex;
+margin-top:20px;
+gap:10px;
+}
+
+input{
+flex:1;
+padding:15px;
+font-size:16px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+button{
+width:140px;
+border:none;
+background:#2563eb;
+color:white;
+font-size:16px;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+/* Main Chat and Student Guide tabs */
+
+.main-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px auto 24px;
+  padding: 6px;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.main-tab-button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.main-tab-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.main-tab-button.active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.main-tab-button:active {
+  transform: scale(0.98);
+}
+
+/* Student Guide */
+
+.guide-page {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: 40px;
+  text-align: left;
+}
+
+.guide-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.guide-hero h2 {
+  margin: 4px 0 10px;
+}
+
+.guide-hero p {
+  max-width: 720px;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.guide-label,
+.guide-card-label {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.guide-chat-button {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.guide-section {
+  margin-bottom: 22px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.guide-section h3 {
+  margin-top: 0;
+}
+
+.quick-start-list {
+  margin-bottom: 0;
+  padding-left: 24px;
+}
+
+.quick-start-list li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.guide-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.guide-card {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.guide-card h4 {
+  margin: 7px 0 8px;
+}
+
+.guide-card p,
+.guide-card li {
+  line-height: 1.55;
+}
+
+.guide-card ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+.guide-card li {
+  margin-bottom: 8px;
+}
+
+.example-question-list {
+  display: grid;
+  gap: 12px;
+}
+
+.example-question {
+  padding: 16px 18px;
+  border-left: 4px solid currentColor;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.example-question p {
+  margin: 7px 0 0;
+  line-height: 1.55;
+}
+
+.question-comparison,
+.guide-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.question-example {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.question-heading {
+  margin-top: 0;
+  font-weight: 800;
+}
+
+.question-example blockquote {
+  margin: 12px 0;
+  padding: 14px;
+  border-left: 4px solid currentColor;
+  background: rgba(0, 0, 0, 0.12);
+  line-height: 1.55;
+}
+
+.troubleshooting-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.troubleshooting-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  line-height: 1.45;
+}
+
+.troubleshooting-item input {
+  margin-top: 4px;
+  transform: scale(1.15);
+}
+
+.guide-reminder {
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.guide-reminder h3 {
+  margin-top: 0;
+}
+
+.guide-reminder p {
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .guide-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .guide-card-grid,
+  .guide-two-column,
+  .question-comparison,
+  .troubleshooting-list {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-chat-button {
+    width: 100%;
+  }
+}
+
+/* ---------- LIGHT THEME CORRECTIONS ---------- */
+
+/* Keeps the website responsive on smaller screens */
+.app {
+  width: min(900px, calc(100% - 32px));
+}
+
+/* Tabs */
+
+.main-tabs {
+  background: white;
+  border: 1px solid #d7dee8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.main-tab-button {
+  width: auto;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.main-tab-button:hover {
+  background: #cbd5e1;
+}
+
+.main-tab-button.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* Student Guide */
+
+.guide-page {
+  width: 100%;
+}
+
+.guide-hero,
+.guide-section,
+.guide-card,
+.question-example {
+  background: white;
+  border: 1px solid #d7dee8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.guide-chat-button {
+  width: auto;
+  background: #2563eb;
+  color: white;
+}
+
+.guide-chat-button:hover {
+  background: #1d4ed8;
+}
+
+.example-question {
+  background: #f8fafc;
+  border-left-color: #2563eb;
+}
+
+.question-example blockquote {
+  background: #f8fafc;
+  border-left-color: #2563eb;
+}
+
+.troubleshooting-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+/* Prevents the general input style from affecting checkboxes */
+.troubleshooting-item input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin-top: 2px;
+  border: initial;
+  border-radius: initial;
+  accent-color: #2563eb;
+}
+
+.guide-reminder {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+@media (max-width: 760px) {
+  .guide-chat-button {
+    width: 100%;
+  }
+}
+
+/* ---------- STUDENT GUIDE TEXT CONTRAST ---------- */
+
+.guide-page {
+  color: #475569;
+}
+
+.guide-page h2 {
+  color: #1e293b;
+}
+
+.guide-page h3 {
+  color: #334155;
+}
+
+.guide-page h4 {
+  color: #475569;
+}
+
+.guide-page p,
+.guide-page li,
+.guide-page blockquote,
+.troubleshooting-item span {
+  color: #64748b;
+}
+
+.guide-label,
+.guide-card-label {
+  color: #64748b;
+}
+
+.example-question strong,
+.question-heading,
+.guide-card strong {
+  color: #475569;
+}
+
+/* Make the fifth lab card use the full row */
+.guide-card-grid .guide-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Keep the full-width card normal on phones */
+@media (max-width: 760px) {
+  .guide-card-grid .guide-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* Clickable example questions */
+
+.example-question-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 18px;
+  text-align: left;
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.example-question-button:hover {
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.12);
+}
+
+.example-question-button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 3px;
+}
+
+.example-question-lab {
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.example-question-text {
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.example-question-action {
+  color: #2563eb;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.chat-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.clear-chat-button {
+  width: auto;
+  padding: 10px 16px;
+  background: #64748b;
+  color: white;
+  font-size: 0.9rem;
+  border-radius: 9px;
+}
+
+.clear-chat-button:hover {
+  background: #475569;
+}
+
+.clear-chat-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ---------- LAB SELECTOR ---------- */
+
+.lab-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  margin-bottom: 10px;
+}
+
+.lab-selector label {
+  color: #334155;
+  font-weight: 700;
+}
+
+.lab-selector select {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: white;
+  color: #334155;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.lab-selector select:focus {
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+  border-color: #2563eb;
+}
+
+.lab-selector select:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}

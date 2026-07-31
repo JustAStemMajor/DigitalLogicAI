@@ -1,0 +1,458 @@
+Lab 2. Schematics and Basic Logic Gates
+OBJECTIVES:
+1. 	Know the pin layout for 74xx04 NOT gate, 74xx08 AND gate, 74xx32 OR gate.
+2. 	Know how to sketch a schematic diagram of circuits.
+3. 	Know how to use Analog Discovery and Waveforms.
+4. 	Verify the functionality and usage of AND, OR and NOT logic integrated circuits.
+EQUIPMENT REQUIRED:
+1. 	Analog Discovery
+2. 	1 - 74xx04 Hex Inverting Buffer
+3. 	1 – 74xx08 Quad AND Gate
+4. 	1 – 74xx32 Quad OR Gate
+PRE-LAB WORK:
+Digital systems are constructed by logic gates. For logic gates to operate properly, they need
+to be connected to power supply and ground.
+Logic gate inputs are driven by voltages having two nominal values, a high voltage (e.g.,
+5V) representing logic 1, and a low voltage (e.g., 0V) representing logic 0.
+The output of a logic gate also can provide two nominal voltage values, representing logic 0
+and logic 1 respectively.
+1. 	NOT (Invert) Logic
+Fill the truth table for NOT gate:
+Input x 	Output x’
+0
+1
+2. 	AND Logic
+Fill the truth table for AND gate:
+Input x 	Input y 	Output x · y
+
+-- 13 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 2 of 12
+0 	0
+0 	1
+1 	0
+1 	1
+3. 	OR Logic
+Fill the truth table for OR gate:
+Input x 	Input y 	Output x + y
+0 	0
+0 	1
+1 	0
+1 	1
+LAB WORK PROCEDURE:
+1. 	74-series Logic Integrated Circuits
+The 7400 series is a popular logic family of transistor–
+transistor 	logic 	(TTL) 	integrated 	circuits 	(ICs).
+74xx04 is inverter (NOT) gate, 74xx08 is AND gate,
+and 74xx32 is OR gate integrated circuit. The “xx” in
+the name is the subfamily of the IC, such as LS, HC,
+etc.
+1) 	NOT (Invert) Gate 74xx04
+74xx04 has 14 pins. The pin layout is shown in the figure below. It contains 6
+NOT(Inverter) gates, each gate has one input pin and one output pin. For
+example, Pin 1 and Pin 2 are associated with one of the six NOT gates, Pin 1 is the
+input pin, and Pin 2 is the output pin.
+Pin 14 is the power pin, and pin 7 is the ground pin. The IC needs to be powered for
+the logic gates to function properly. When we use this IC to build a circuit, we can
+use one or several of the 6 NOT gates, and leave the pins associated to the unused
+gates open.
+
+-- 14 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 3 of 12
+2) 	AND Gate 74xx08
+74xx08 has 14 pins. The pin layout is shown in the figure below. It contains 4 AND
+gates, each gate has two input pins and one output pin. For example, Pin 1, Pin 2
+and Pin 3 are associated with one of the four AND gates, Pin 1 and Pin 2 are the input
+pins, and Pin 3 is the output pin.
+Pin 14 is the power pin, and pin 7 is the ground pin. The IC needs to be powered for
+the logic gates to function properly. When we use this IC to build circuit, we can use
+one or several of the 4 AND gates, and leave the pins associated with the unused
+gates open.
+3) 	OR Gate 74xx32
+74xx08 has 14 pins. The pin layout is shown in the figure below. It contains 4 OR
+gates, each gate has two input pins and one output pin. For example, Pin 1, Pin 2
+and Pin 3 are associated with one of the four OR gates, Pin 1 and Pin 2 are the input
+pins, and Pin 3 is the output pin.
+Pin 14 is the power pin, and pin 7 is the ground pin. The IC needs to be powered for
+the logic gates to function properly. When we use this IC to build circuit, we can use
+one or several of the 4 OR gates, and leave the pins associated with the unused gates
+open.
+
+-- 15 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 4 of 12
+2. 	Sketch the schematic diagram of circuits
+3. 	Analog Discovery and Waveforms
+We use the Digilent Analog Discovery device in the course. It is connected to PC/laptop through
+USB and serves as power supply/signal generator/scope/digital analyzer. Each student should
+have an Analog Discovery from Analog Devices and the software called Waveforms from
+Digilent installed on a PC or laptop. The pin layout is shown in the figure above. More
+information can be found in the following Digilent website: https://digilent.com/reference/test-
+and-measurement/analog-discovery-3/start
+Waveforms is the software that works with Analog Discovery. Connect the Analog Discovery
+into the computer using the USB cable provided and start the Waveforms software. Confirm the
+hardware connection by going to Settings->Device Manager, make sure your hardware is
+selected (instead of DEMOs).
+
+-- 16 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 5 of 12
+The main window of the Waveforms should appear as in the figure below.
+1) 	Power Supply
+Click the “Supplies” tab on the left side of the Welcome pane to bring up the
+Power Supply pane, as shown in the figure below. Click “Master Enable” to
+enable the power supplies. Analog Discovery provides two power supplies: a
+Static IO
+Power Supply
+
+-- 17 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 6 of 12
+positive power supply adjustable from 0V to 5V, which is associated with the Red
+and Black wire; and a negative power supply adjustable from 0V to -5V, which is
+associated with the White and Black wire. The two power supplies can be
+enabled/disabled/adjusted separately on the Waveforms power supply pane. In
+this lab, we use the positive supply, and set it to 5V.
+2) 	Static IO
+Click the “StaticIO” tab on the left side of the Welcome pane will bring up the
+Statics IO pane, as shown in the figure below.
+
+-- 18 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 7 of 12
+Analog Discovery has 16 Digital Input/output (DIO), arranged in 2 rows, Digital
+IO 0~7, and Digital IO 8~15 (please refer to the pin layout diagram). Each of the
+digital IO can be assigned as an LED, or Button, or Switch.
+To use static IO as the input to our circuit in this lab, we can set it to be a two-
+way switch. For example, to set DIO7 as a two-way switch, click on “7”, choose
+“Switch” from the drop-down menu, then choose "Push/Pull (1/0)”, and it
+becomes a switch as shown in the figure below. Click “1” on this switch, it will
+output a logic high, and the LED will illuminate. Click “0” on this switch, it will
+output a logic low, and the LED will turn off.
+To use static IO as the indicator of our circuit in this lab, we can set it to be an
+LED. This is the default setting for each DOI. If your DOI is assigned differently
+and you want to set it back to work as an LED, just click on this DOI, choose
+“LED” from the drop-down menu. The LED displays the current state of the DIO,
+red if logic high, grey if logic low.
+Unused DOIs can be set to Button. Click the unused DIO, on the drop down
+menu, select “Button”, then select the first choice “Released 0 Pressed 1”.
+A detailed explanation of each functionality of Waveforms can be found on the Help tab.
+
+-- 19 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 8 of 12
+4. 	Verify the functionality of NOT, AND, OR logic integrated circuits with Analog
+Discovery
+In the section we are going to build circuits on a breadboard using 74xx04, 74xx08 and
+74xx32, power and test them through Analog Discovery, and get the truth table for NOT,
+AND, OR gates.
+1) 	Verify NOT gate 74xx04
+Let’s test one of the six NOT gates, for example, the left bottom gate, which uses Pin
+1 as its input pin, and Pin 2 as its output pin. According to Invert Logic, when the input
+is logic 0, the output should be logic 1, and vice versa.
+Place the IC on the Breadboard over the gap as shown in the figure below. Make sure
+the indent of the chip is on the left side.
+Power: Connect Pin 14 to the power bus, and Pin 7 to the ground bus. Connect the
+power bus to Analog Discovery V+ Power Supply Pin (red wire), and ground bus to
+Analog Discovery V+ Ground Pin (black wire).
+Input: Connect 74xx04 pin 1 (NOT gate input) to Analog Discovery DOI 7 (Brown
+wire), which on Waveforms is set to be a Push/Pull Switch.
+Output: Connect 74xx04 pin 2 (NOT gate output) to Analog Discovery DOI 15
+(Brown-White wire), which on Waveforms is set to be a LED. An alternative
+approach is to use a real LED instead of DOI 15 as an indicator of the output. To do
+that, connect the anode side of a real LED to 74xx04 pin2, and the cathode side to
+ground.
+On the Waveforms Supplies pane, enable Master, and enable positive supply, set it to
+5V. On the Waveforms StaticIO pane, select Control->Run (F5). We should see the
+output of the NOT gate (connected to DOI15) change while the input (connected to
+DOI 7) is set to different values. When input (DOI 7) is set to Logic 1, and DOI15
+DOI 7
+V+ Power
+Supply
+DOI 15
+Groun
+
+-- 20 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 9 of 12
+LED is off, which indicates the NOT gate output is Logic 0. When input (DOI7) is set
+to Logic 0, DOI15 LED is on, which indicates the NOT gate output is Logic 1.
+We can stop Waveforms StaticIO by going to Control->Stop (F6).
+Fill the truth table for NOT gate according to what we observe in this lab. LED off
+indicates output is 0, and LED on indicates output is 1:
+Input x 	Output x’
+0
+1
+2) 	Verify AND gate 74xx08
+Let’s verify one of the four AND gates on 74xx08, for example, the bottom left gate,
+which uses Pin 1 and Pin2 as the input pins, and Pin3 as the output pin.
+Place the AND gate IC 74xx08 on the Breadboard over the gap. Make sure the indent
+of the chip is on the left side.
+DOI 15 LED
+DOI 7
+V+ Power
+Supply
+Ground
+DOI 6
+
+-- 21 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 10 of 12
+Power: Connect Pin 14 to the power bus, and Pin 7 to the ground bus. Connect the
+power bus to Analog Discovery V+ Power Supply Pin (red wire), and ground bus to
+Analog Discovery V+ Ground Pin (black wire).
+Input: Connect 74xx08 pin 1 and pin 2(AND gate input) to Analog Discover DOI 7
+(Brown wire) and DOI 6 (Purple wire). On Waveforms StaticIO pane, assign DOI 6
+and DOI7 to be Switches (Push/Pull).
+Output: Connect 74xx08 pin 3 (AND gate output) to Analog Discovery DOI 15
+(Brown-White wire). On Waveforms StaticIO pane, assign DOI15 to be LED. An
+alternative approach is to use a real LED instead of DOI 15 as an indicator of the
+output.
+On Waveforms Supplies pane, enable Master, and enable positive supply, set it to 5V.
+On Waveforms StaticIO pane, select Control->Run (F5).
+Flip the value between 0 and 1 of the two inputs (DOI 7 and DOI 6) to 00, 01, 10, 11,
+we should see the output DOI 15 LED changes accordingly, as shown below.
+Input 00 	Input 01
+Input 10 	Input 11
+We can stop Waveforms StaticIO by going to Control->Stop (F6).
+Fill the truth table for AND gate according to what we observe in this lab. LED
+off indicates output is 0, and LED on indicates output is 1:
+
+-- 22 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 11 of 12
+Input x 	Input y 	Output x · y
+0 	0
+0 	1
+1 	0
+1 	1
+3) 	Verify OR gate 74xx32
+Let’s verify one of the four OR gates on 74xx32, for example, the bottom left gate,
+which uses Pin 1 and Pin2 as the input pins, and Pin3 as the output pin.
+Place the OR gate IC 74xx32 on the Breadboard over the gap. Make sure the indent
+of the chip is on the left side.
+Power: Connect Pin 14 to the power bus, and Pin 7 to the ground bus. Connect the
+power bus to Analog Discovery V+ Power Supply Pin (red wire), and ground bus to
+Analog Discovery V+ Ground Pin (black wire).
+Input: Connect 74xx32 pin 1 and pin 2(OR gate input) to Analog Discovery DOI 7
+(Brown wire) and DOI 6 (Purple wire). On Waveforms StaticIO pane, assign DOI 7
+and DOI 6 to be Switches (Push/Pull).
+Output: Connect 74xx32 pin 3 (OR gate output) to Analog Discovery DOI 15
+(Brown-White wire). On Waveforms StaticIO pane, assign DOI15 to be LED. An
+alternate approach is to use a real LED instead of DOI 15 as an indicator of the
+output.
+DOI 15 LED
+DOI 7
+V+ Power
+Supply
+Ground
+DOI 6
+
+-- 23 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 2 	Page 12 of 12
+On Waveforms Supplies pane, enable Master, and enable positive supply, set it to 5V.
+On Waveforms StaticIO pane, select Control->Run (F5).
+Input 00 	Input 01
+Input 10 	Input 11
+Flip the value between 0 and 1 of the two inputs (DOI 7 and DOI 6) to 00, 01, 10,
+11, we should see the output DOI 15 LED changes accordingly, as shown in the
+figure. We can stop Waveforms StaticIO by going to Control->Stop (F6).
+Fill the truth table for OR gate according to what we observe in this lab. LED off
+indicates output is 0, and LED on indicates output is 1:
+Input x 	Input y 	Output x + y
+0 	0
+0 	1
+1 	0
+1 	1
+POST-LAB WORK
+1. 	Complete Lab 2 report according to the guidelines provided by the instructor.
+2. 	Complete the PRE-LAB WORK of the next lab.
+
+-- 24 of 118 --
+
+ECEL212 Digital Logic Lab Worksheet
+Lab 2 Worksheet Schematics and Basic Logic Gates
+PRE-LAB WORK:
+1. 	NOT (Invert) Logic
+Input x 	Output x’
+0
+1
+2. 	AND Logic
+Input x 	Input y 	Output x · y
+0 	0
+0 	1
+1 	0
+1 	1
+3. 	OR Logic
+Input x 	Input y 	Output x + y
+0 	0
+0 	1
+1 	0
+1 	1
+LAB-WORK PROCEDURE:
+2. Sketch the schematic diagram of circuits
+
+-- 25 of 118 --
+
+ECEL212 Digital Logic Lab Worksheet
+4. Verify the functionality of NOT, AND, OR logic integrated circuits with Analog Discovery
+1) 	Verify NOT gate 74xx04
+Input x 	Output x’
+0
+1
+2) 	Verify AND gate 74xx08
+Input x 	Input y 	Output x · y
+0 	0
+0 	1
+1 	0
+1 	1
+3) 	Verify OR gate 74xx32
+Input x 	Input y 	Output x + y
+0 	0
+0 	1
+1 	0
+1 	1
+
+-- 26 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 3 	Page 1 of 7
+Lab 3. Digital Logic
+OBJECTIVES:
+Assemble and test a digital circuit, comparing the results with theoretical results.
+EQUIPMENT REQUIRED:
+1. 	Analog Discovery
+2. 	1 - 74xx04 Hex Inverting Buffer
+3. 	1 – 74xx08 Quad AND Gate
+PRE-LAB WORK:
+With the circuit below, create a theoretical truth table containing all possible combinations of
+inputs.
+IC1: 74xx08 Quad AND Gate
+IC2: 74xx04 Hex Inverting Buffer
+A 	B 	C 	D 	F
+
+-- 27 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 3 	Page 2 of 7
+LAB WORK PROCEDURE:
+1. 	Build the circuit on the breadboard
+The layout of the pins for 74xx04 and 74xx08 is provided below. We need to remember
+the layout of the ICs for future labs.
+74xx04 Pin layout 	74xx08 Pin layout
+Notice on the schematic of the circuit, the pin numbers are marked for each gate. To build
+this circuit on the breadboard, we need to place the 74xx04 and 74xx08 IC over the gap
+of the breadboard. Make sure the indent of the chip is on the left side.
+Power: For both 74xx04 and 74xx08, connect Pin 14 to the power bus, and Pin 7 to the
+ground bus.
+Inputs: According to the schematic, we have 4 inputs to this circuit, A, B, C and D. As
+marked on the schematic, A is connected to 74xx04 Pin3, B is connected to 74xx08 Pin2,
+C is connected to 74xx04 Pin1, and D is connected to 74xx08 Pin10. We are going to
+discuss how to use Analog Discovery to provide input A, B, C, D in the next section. For
+now, just leave them open.
+Output: This circuit has one output, which is Pin6 of the 74xx08. We are going to discuss
+how to use Analog Discovery to observe the output in the next section. For now, just
+leave it open.
+Other connections: Make all connections on the breadboard according to the schematic.
+The rule is for each line in the schematic, we use one jump wire. The two ends of the
+jump wire should match the IC and Pin number as marked on the schematic. Refer to the
+figure below.
+
+-- 28 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 3 	Page 3 of 7
+2. 	Analog Discovery
+Connect Analog Discovery to PC through the USA connection. Open Waveforms
+software and confirm the device is connected on Device Manager.
+Power: Connect Analog Discovery V+ Power Supply Pin (red wire) to the breadboard
+power bus and connect Analog Discovery V+ Ground Pin (black wire) to the breadboard
+ground bus.
+Inputs: We can use any 4 DIOs for the 4 inputs A, B, C, D. For example, we can use
+Analog Discovery DIO 3(brown wire) for A, DIO 2 (purple wire) for B, DIO 1 (green
+wire) for C, and DIO 0 (tan wire) for D.
+Output: We can use any unused DIO for the output. For example, use DIO 15
+(brown/white) as the output.
+D
+Power
+Ground
+A	C 	B 	Output F
+D
+Power
+Ground
+A	C 	B 	Output F
+
+-- 29 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 3 	Page 4 of 7
+On Waveforms welcome pane, click “Supplies” tab on the left to open the Supplies pane,
+enable Master and positive supply, then adjust the positive power supply to 5V.
+On Waveforms welcome pane, click “StaticIO” tab on the left to open the Static IO pane.
+Set the 4 input DIOs (DIO 3, 2, 1, 0) to Push/Pull Switch, the output DIO 15 to LED. Set
+unused DIOs to Buttons.
+3. 	Test the circuit and record the result in truth table
+On Waveforms StaticIO pane, select Control->Run (F5). Shuffle the value of DIO3 (A),
+DIO2(B), DIO1(C), DIO0(D) between 0 and 1, and observe the LED output. LED off
+indicates output is 0, and LED on indicates output is 1. We should see the following 16
+cases.
+
+-- 30 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 3 	Page 5 of 7
+Input ABCD 0000 	Input ABCD 0001
+Input ABCD 0010 	Input ABCD 0011
+Input ABCD 0100 	Input ABCD 0101
+Input ABCD 0110 	Input ABCD 0111
+
+-- 31 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 3 	Page 6 of 7
+Input ABCD 1000 	Input ABCD 1001
+Input ABCD 1010 	Input ABCD 1011
+Input ABCD 1100 	Input ABCD 1101
+Input ABCD 1110 	Input ABCD 1111
+
+-- 32 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 3 	Page 7 of 7
+Record the test results in the truth table below. LED off indicates output is 0, and LED on
+indicates output is 1:
+POST-LAB WORK
+1. 	Complete Lab 3 report according to the guidelines provided by the instructor.
+2. 	Complete the PRE-LAB WORK of the next lab.
+A 	B 	C 	D 	F
+
+-- 33 of 118 --
+
+ECEL212 Digital Logic Lab Worksheet
+Lab 3 Worksheet Digital Logic
+PRE-LAB WORK:
+Truth Table for Circuit:
+A 	B 	C 	D 	F (Output)
+LAB-WORK PROCEDURE:
+3. Test the circuit and record the result in truth table
+Record the test results in the truth table below. LED off indicates output is 0, and LED on
+indicates output is 1:
+A 	B 	C 	D 	F (Output)
+
+-- 34 of 118 --
+
+ECEL212 Digital Logic Lab
+Lab 4 	Page 1 of 9
